@@ -1,7 +1,7 @@
 # =============================================================================
 # Valkryn MMORPG - Cargo Workspace Root
 # =============================================================================
-# Workspace configuration for the Valkryn isometric MMORPG project.
+# Workspace configuration for the Valkryn MMORPG project.
 # Contains server, client, and shared crates.
 #
 # Languages / Idiomas: English / Español

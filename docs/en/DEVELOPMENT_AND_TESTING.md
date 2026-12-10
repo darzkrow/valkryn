@@ -37,8 +37,8 @@ cargo test --workspace
 ### 1. Property-Based Tests (`proptest` — All 14 Correctness Properties)
 | Property | Module | Description |
 |---|---|---|
-| Property 1 | `valkryn-client::isometric::coords` | 2:1 isometric grid ↔ screen round-trip across all 3 tile sizes |
-| Property 2 | `valkryn-client::isometric::z_order` | Monotonic depth sorting (`y + z_offset`) |
+| Property 1 | `valkryn-client::valkryn::coords` | 2:1 Valkryn grid ↔ screen round-trip across all 3 tile sizes |
+| Property 2 | `valkryn-client::valkryn::z_order` | Monotonic depth sorting (`y + z_offset`) |
 | Property 3 | `valkryn-shared::character` | Starting attributes sum to 100, each within `[5, 50]` |
 | Property 4 | `valkryn-shared::character` | Derived Health/Mana/Stamina = CON/INT/DEX × 10 |
 | Property 5 | `valkryn-shared::combat` | Melee damage within `[1, attack * 1.1 * (2 if crit)]` |

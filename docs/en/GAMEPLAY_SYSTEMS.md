@@ -2,8 +2,8 @@
 
 [Español (ES)](../es/SISTEMAS_DE_JUEGO.md) | [Back to README](../../README.md)
 
-## 1. Isometric Rendering Engine (`client/src/isometric/`)
-- **Projection**: Classic 2:1 isometric projection (`screen_x = (x - y) * half_w`, `screen_y = (x + y) * half_h`).
+## 1. Valkryn Rendering Engine (`client/src/valkryn/`)
+- **Projection**: Classic 2:1 Valkryn projection (`screen_x = (x - y) * half_w`, `screen_y = (x + y) * half_h`).
 - **Tile Sizes**: `Tile64x32` (64×32), `Tile128x64` (128×64), `Tile256x128` (256×128).
 - **Z-Ordering**: Depth priority `y + (height * 10.0) as i32` mapped to Bevy orthographic Z.
 - **Viewport Culling**: 80×60 tile default viewport (`cull_visible_tiles`) with edge clamping and ambient occlusion darkening (`ambient_occlusion_factor`).

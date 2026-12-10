@@ -37,8 +37,8 @@ cargo test --workspace
 ### 1. Pruebas Basadas en Propiedades (`proptest` — Las 14 Propiedades de Corrección)
 | Propiedad | Módulo | Descripción |
 |---|---|---|
-| Propiedad 1 | `valkryn-client::isometric::coords` | Ida y vuelta cuadrícula ↔ pantalla 2:1 en los 3 tamaños de baldosa |
-| Propiedad 2 | `valkryn-client::isometric::z_order` | Ordenamiento monotónico de profundidad (`y + z_offset`) |
+| Propiedad 1 | `valkryn-client::valkryn::coords` | Ida y vuelta cuadrícula ↔ pantalla 2:1 en los 3 tamaños de baldosa |
+| Propiedad 2 | `valkryn-client::valkryn::z_order` | Ordenamiento monotónico de profundidad (`y + z_offset`) |
 | Propiedad 3 | `valkryn-shared::character` | Los atributos iniciales suman 100, cada uno en `[5, 50]` |
 | Propiedad 4 | `valkryn-shared::character` | Salud/Mana/Stamina derivados = CON/INT/DEX × 10 |
 | Propiedad 5 | `valkryn-shared::combat` | Daño cuerpo a cuerpo dentro de `[1, ataque * 1.1 * (2 si crítico)]` |

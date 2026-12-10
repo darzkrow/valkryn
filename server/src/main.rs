@@ -1,7 +1,7 @@
-//! Isometric MMORPG - Server
+//! Valkryn - Server
 //! ==========================
-//! Game server for the Isometric MMORPG project.
-//! Servidor de juego para el proyecto Isometric MMORPG.
+//! Game server for the Valkryn project.
+//! Servidor de juego para el proyecto Valkryn.
 //!
 //! This module handles:
 //! - Network connections (TCP/WebSocket)
@@ -57,14 +57,14 @@ async fn main() -> anyhow::Result<()> {
     // Configurar señal de cierre elegante
     let shutdown_rx = valkryn_shared::panic_handler::setup_graceful_shutdown();
 
+    // Load configuration / Cargar configuración
+    let config = load_config();
+
     // Initialize logging / Inicializar logging
-    init_logging();
+    init_logging(&config.log_level);
 
     // Display banner / Mostrar banner
     print_banner();
-
-    // Load configuration / Cargar configuración
-    let config = load_config();
 
     // Initialize shared library / Inicializar librería compartida
     valkryn_shared::init();
@@ -83,13 +83,13 @@ async fn main() -> anyhow::Result<()> {
 // ============================================================================
 
 /// Initialize logging system / Inicializar sistema de logging
-fn init_logging() {
+fn init_logging(log_level: &str) {
     use tracing_subscriber::{layer::SubscriberExt, util::SubscriberInitExt};
 
     // Set up tracing subscriber with env filter
     // Configurar suscriptor de tracing con filtro de entorno
     let filter = tracing_subscriber::EnvFilter::try_from_default_env()
-        .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("info"));
+        .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new(log_level));
 
     tracing_subscriber::registry()
         .with(filter)
@@ -292,12 +292,14 @@ mod tests {
         std::env::remove_var("VALKRYN_WS_PORT");
         std::env::remove_var("VALKRYN_DB_URL");
         std::env::remove_var("VALKRYN_DB_MAX_CONNECTIONS");
+        std::env::remove_var("VALKRYN_LOG_LEVEL");
         
         let config = load_config();
         
         assert_eq!(config.port, 8080);
         assert_eq!(config.ws_port, 8081);
         assert_eq!(config.max_players, 10_000);
+        assert_eq!(config.log_level, "info");
         assert_eq!(config.db_max_connections, 20);
     }
 
@@ -306,17 +308,20 @@ mod tests {
         let _guard = ENV_LOCK.lock().unwrap();
         std::env::set_var("VALKRYN_PORT", "9000");
         std::env::set_var("VALKRYN_WS_PORT", "9001");
+        std::env::set_var("VALKRYN_LOG_LEVEL", "debug");
         std::env::set_var("VALKRYN_DB_MAX_CONNECTIONS", "50");
         
         let config = load_config();
         
         assert_eq!(config.port, 9000);
         assert_eq!(config.ws_port, 9001);
+        assert_eq!(config.log_level, "debug");
         assert_eq!(config.db_max_connections, 50);
         
         // Clean up
         std::env::remove_var("VALKRYN_PORT");
         std::env::remove_var("VALKRYN_WS_PORT");
+        std::env::remove_var("VALKRYN_LOG_LEVEL");
         std::env::remove_var("VALKRYN_DB_MAX_CONNECTIONS");
     }
 }

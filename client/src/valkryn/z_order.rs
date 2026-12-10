@@ -1,11 +1,11 @@
 //! Z-Ordering System / Sistema de Ordenamiento Z
 //! =============================================
-//! Depth sorting for isometric entities and tiles based on Y position and height.
+//! Depth sorting for Valkryn entities and tiles based on Y position and height.
 //! See Requirements: 1.2, 1.4
 
 use valkryn_shared::types::{EntityId, Position2D, Position3D};
 
-/// Calculate render priority based on isometric Y position and elevation height.
+/// Calculate render priority based on Valkryn Y position and elevation height.
 /// Entities with lower priority are rendered before entities with higher priority.
 pub fn calculate_render_priority(position: &Position2D, height: f32) -> i32 {
     let base = position.y;

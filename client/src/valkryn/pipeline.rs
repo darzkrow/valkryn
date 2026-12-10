@@ -1,4 +1,4 @@
-//! Isometric Rendering Pipeline / Pipeline de Renderizado Isométrico
+//! Valkryn Rendering Pipeline / Pipeline de Renderizado de Valkryn
 //! ===================================================================
 //! Viewport culling (80x60 default), ambient occlusion, and Bevy ECS sync plugin.
 //! See Requirements: 1.3, 1.5, 1.7
@@ -6,7 +6,7 @@
 use bevy::prelude::*;
 use valkryn_shared::types::{Position2D, Position3D, TerrainType};
 
-use super::coords::{IsometricTile, TileSize};
+use super::coords::{TileSize, ValkrynTile};
 use super::parallax::ParallaxBackground;
 use super::z_order::{calculate_render_priority, calculate_render_priority_3d, priority_to_bevy_z};
 
@@ -61,7 +61,7 @@ pub fn cull_visible_tiles(
     viewport: &Viewport,
     map_width: i32,
     map_height: i32,
-) -> Vec<IsometricTile> {
+) -> Vec<ValkrynTile> {
     if map_width <= 0 || map_height <= 0 {
         return Vec::new();
     }
@@ -83,7 +83,7 @@ pub fn cull_visible_tiles(
 
     for y in min_y..=max_y {
         for x in min_x..=max_x {
-            visible.push(IsometricTile::at(Position2D::new(x, y), viewport.tile_size));
+            visible.push(ValkrynTile::at(Position2D::new(x, y), viewport.tile_size));
         }
     }
 
@@ -96,16 +96,16 @@ pub fn cull_visible_tiles(
     visible
 }
 
-/// Global isometric rendering configuration resource for Bevy.
+/// Global Valkryn rendering configuration resource for Bevy.
 #[derive(Debug, Clone, Resource)]
-pub struct IsometricRenderConfig {
+pub struct ValkrynRenderConfig {
     pub tile_size: TileSize,
     pub viewport: Viewport,
     pub ambient_occlusion_enabled: bool,
     pub elevation_pixels_per_unit: f32,
 }
 
-impl Default for IsometricRenderConfig {
+impl Default for ValkrynRenderConfig {
     fn default() -> Self {
         Self {
             tile_size: TileSize::Tile64x32,
@@ -116,42 +116,42 @@ impl Default for IsometricRenderConfig {
     }
 }
 
-/// Bevy ECS component holding an entity's logical 3D isometric position.
+/// Bevy ECS component holding an entity's logical 3D Valkryn position.
 #[derive(Debug, Clone, Copy, Component, Default)]
-pub struct IsometricPosition {
+pub struct ValkrynPosition {
     pub position: Position3D,
     pub layer_offset: f32,
 }
 
-/// Bevy system that projects `IsometricPosition` into `Transform` (X, Y, Z)
+/// Bevy system that projects `ValkrynPosition` into `Transform` (X, Y, Z)
 /// and updates `ParallaxBackground` offsets from the camera grid position.
-pub fn sync_isometric_transforms(
-    config: Res<IsometricRenderConfig>,
+pub fn sync_valkryn_transforms(
+    config: Res<ValkrynRenderConfig>,
     mut parallax: ResMut<ParallaxBackground>,
-    mut query: Query<(&IsometricPosition, &mut Transform)>,
+    mut query: Query<(&ValkrynPosition, &mut Transform)>,
 ) {
-    let projector = IsometricTile::new(config.tile_size);
+    let projector = ValkrynTile::new(config.tile_size);
     let cam_screen = projector.grid_to_screen(config.viewport.camera_grid);
     parallax.update(cam_screen.x as f32, cam_screen.y as f32);
 
-    for (iso_pos, mut transform) in &mut query {
-        let screen = projector.grid_3d_to_screen(iso_pos.position, config.elevation_pixels_per_unit);
-        let priority = calculate_render_priority_3d(&iso_pos.position);
+    for (valkryn_pos, mut transform) in &mut query {
+        let screen = projector.grid_3d_to_screen(valkryn_pos.position, config.elevation_pixels_per_unit);
+        let priority = calculate_render_priority_3d(&valkryn_pos.position);
         transform.translation.x = screen.x as f32;
         // Bevy 2D Y axis points upward, whereas screen Y grows downward.
         transform.translation.y = -(screen.y as f32);
-        transform.translation.z = priority_to_bevy_z(priority, iso_pos.layer_offset);
+        transform.translation.z = priority_to_bevy_z(priority, valkryn_pos.layer_offset);
     }
 }
 
-/// Bevy plugin registering isometric rendering resources and transform sync systems.
-pub struct IsometricRenderPlugin;
+/// Bevy plugin registering Valkryn rendering resources and transform sync systems.
+pub struct ValkrynRenderPlugin;
 
-impl Plugin for IsometricRenderPlugin {
+impl Plugin for ValkrynRenderPlugin {
     fn build(&self, app: &mut App) {
-        app.init_resource::<IsometricRenderConfig>()
+        app.init_resource::<ValkrynRenderConfig>()
             .init_resource::<ParallaxBackground>()
-            .add_systems(Update, sync_isometric_transforms);
+            .add_systems(Update, sync_valkryn_transforms);
     }
 }
 
@@ -204,12 +204,12 @@ mod tests {
     fn test_bevy_ecs_transform_sync_headless() {
         let mut app = App::new();
         app.add_plugins(MinimalPlugins)
-            .add_plugins(IsometricRenderPlugin);
+            .add_plugins(ValkrynRenderPlugin);
 
         let entity = app
             .world
             .spawn((
-                IsometricPosition {
+                ValkrynPosition {
                     position: Position3D::new(2, 1, 0.0),
                     layer_offset: 0.5,
                 },

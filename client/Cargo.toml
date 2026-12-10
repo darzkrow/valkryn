@@ -2,7 +2,7 @@
 # Valkryn MMORPG - Client Crate
 # =============================================================================
 # Game client using Bevy 0.13 for rendering and game loop.
-# Implements isometric rendering, audio, and UI systems.
+# Implements Valkryn rendering, audio, and UI systems.
 #
 # Languages / Idiomas: English / Español
 #

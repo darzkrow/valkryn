@@ -2,8 +2,8 @@
 
 [English (EN)](../en/GAMEPLAY_SYSTEMS.md) | [Volver al README](../../README.md)
 
-## 1. Motor de Renderizado Isométrico (`client/src/isometric/`)
-- **Proyección**: Proyección isométrica clásica 2:1 (`screen_x = (x - y) * half_w`, `screen_y = (x + y) * half_h`).
+## 1. Motor de Renderizado de Valkryn (`client/src/valkryn/`)
+- **Proyección**: Proyección clásica 2:1 de Valkryn (`screen_x = (x - y) * half_w`, `screen_y = (x + y) * half_h`).
 - **Tamaños de Baldosa**: `Tile64x32` (64×32), `Tile128x64` (128×64), `Tile256x128` (256×128).
 - **Ordenamiento Z**: Prioridad de profundidad `y + (height * 10.0) as i32` mapeada al eje Z ortográfico de Bevy.
 - **Viewport Culling**: Área visible de 80×60 baldosas (`cull_visible_tiles`) con recorte de bordes y oclusión ambiental (`ambient_occlusion_factor`).

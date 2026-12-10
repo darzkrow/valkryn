@@ -1,4 +1,4 @@
-# Valkryn — Isometric MMORPG
+# Valkryn — MMORPG
 
 [English](#english) | [Español](#espa%C3%B1ol)
 
@@ -8,14 +8,14 @@
 
 ### Overview
 
-**Valkryn** is a classic 2.5D isometric MMORPG built in **Rust**. It features an authoritative async game server (**Tokio** + **PostgreSQL/SQLx**), a **Bevy 0.13** ECS client with a 2:1 isometric rendering pipeline, binary TCP & WebSocket networking, real-time combat, quests, NPC AI, guild management, spatial audio, and localized UI (English / Spanish).
+**Valkryn** is a classic 2.5D MMORPG built in **Rust**. It features an authoritative async game server (**Tokio** + **PostgreSQL/SQLx**), a **Bevy 0.13** ECS client with a 2:1 Valkryn rendering pipeline, binary TCP & WebSocket networking, real-time combat, quests, NPC AI, guild management, spatial audio, and localized UI (English / Spanish).
 
 ### Documentation Index (English)
 
 | Guide | Description |
 |---|---|
 | [Architecture](docs/en/ARCHITECTURE.md) | Three-crate workspace (`valkryn-shared`, `valkryn-server`, `valkryn-client`) and module map |
-| [Gameplay Systems](docs/en/GAMEPLAY_SYSTEMS.md) | Isometric engine, characters, inventory, combat, quests, NPCs/AI, chat, guilds, world, audio & UI |
+| [Gameplay Systems](docs/en/GAMEPLAY_SYSTEMS.md) | Valkryn engine, characters, inventory, combat, quests, NPCs/AI, chat, guilds, world, audio & UI |
 | [Network Protocol](docs/en/NETWORK_PROTOCOL.md) | TCP/WebSocket framing, opcodes `0x01`–`0xFF`, 20 Hz delta sync, prediction & anti-speed-hack |
 | [Database & Docker](docs/en/DATABASE_AND_DOCKER.md) | Docker Compose (`valkryn-postgres`), PostgreSQL 16 schema, and `run-migrations` CLI |
 | [Security](docs/en/SECURITY.md) | TLS 1.3, bcrypt cost 12, 24h sessions, lockout, TOTP 2FA, sanitization & rate limiting |
@@ -52,7 +52,7 @@ valkryn/
 │   ├── src/                   # auth, character_repository, database, network, security, bin/run_migrations
 │   └── tests/                 # load_test.rs (10,000-entity & concurrent TCP burst)
 └── client/                    # valkryn-client crate
-    ├── src/                   # isometric, network, combat, quest_ui, audio, ui, main.rs
+    ├── src/                   # valkryn, network, combat, quest_ui, audio, ui, main.rs
     └── tests/                 # network_integration.rs, e2e_gameplay.rs
 ```
 
@@ -93,14 +93,14 @@ cargo run -p valkryn-client
 
 ### Descripción General
 
-**Valkryn** es un MMORPG isométrico clásico 2.5D desarrollado en **Rust**. Cuenta con un servidor autoritativo asíncrono (**Tokio** + **PostgreSQL/SQLx**), un cliente ECS con **Bevy 0.13** y proyección isométrica 2:1, red binaria TCP y WebSocket, combate en tiempo real, misiones, IA de NPCs, sistema de clanes, audio espacial e interfaz localizada (Inglés / Español).
+**Valkryn** es un MMORPG clásico 2.5D desarrollado en **Rust**. Cuenta con un servidor autoritativo asíncrono (**Tokio** + **PostgreSQL/SQLx**), un cliente ECS con **Bevy 0.13** y proyección 2:1 de Valkryn, red binaria TCP y WebSocket, combate en tiempo real, misiones, IA de NPCs, sistema de clanes, audio espacial e interfaz localizada (Inglés / Español).
 
 ### Índice de Documentación (Español)
 
 | Guía | Descripción |
 |---|---|
 | [Arquitectura](docs/es/ARQUITECTURA.md) | Workspace de tres crates (`valkryn-shared`, `valkryn-server`, `valkryn-client`) y mapa de módulos |
-| [Sistemas de Juego](docs/es/SISTEMAS_DE_JUEGO.md) | Motor isométrico, personajes, inventario, combate, misiones, NPCs/IA, chat, clanes, mundo, audio y UI |
+| [Sistemas de Juego](docs/es/SISTEMAS_DE_JUEGO.md) | Motor Valkryn, personajes, inventario, combate, misiones, NPCs/IA, chat, clanes, mundo, audio y UI |
 | [Protocolo de Red](docs/es/PROTOCOLO_DE_RED.md) | Entramado TCP/WebSocket, opcodes `0x01`–`0xFF`, delta sync 20 Hz, predicción y anti-speed-hack |
 | [Base de Datos y Docker](docs/es/BASE_DE_DATOS_Y_DOCKER.md) | Docker Compose (`valkryn-postgres`), esquema PostgreSQL 16 y herramienta `run-migrations` |
 | [Seguridad](docs/es/SEGURIDAD.md) | TLS 1.3, bcrypt costo 12, sesiones 24h, bloqueo, 2FA TOTP, sanitización y límite de tasa |

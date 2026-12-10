@@ -299,7 +299,7 @@ fn create_migration(name: &str) -> Result<()> {
     // Create migration template
     let template = format!(
         "-- =============================================================================
--- Isometric MMORPG - Migration: {}
+-- Valkryn - Migration: {}
 -- =============================================================================
 -- Created: {}
 -- 

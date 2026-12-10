@@ -1,13 +1,13 @@
-//! Isometric Coordinate System / Sistema de Coordenadas Isométricas
-//! ==================================================================
-//! Implements 2:1 isometric projection supporting 64x32, 128x64, and 256x128 tiles.
+//! Valkryn Coordinate System / Sistema de Coordenadas de Valkryn
+//! ===============================================================
+//! Implements 2:1 Valkryn projection supporting 64x32, 128x64, and 256x128 tiles.
 //! See Requirements: 1.1, 1.4, 1.5
 
 use valkryn_shared::types::{Position2D, Position3D, ScreenPosition};
 use serde::{Deserialize, Serialize};
 
-/// Supported isometric tile sizes (all maintaining a 2:1 width:height ratio).
-/// Tamaños de baldosa isométrica soportados (todos mantienen proporción 2:1).
+/// Supported Valkryn tile sizes (all maintaining a 2:1 width:height ratio).
+/// Tamaños de baldosa de Valkryn soportados (todos mantienen proporción 2:1).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
 pub enum TileSize {
     #[default]
@@ -45,16 +45,16 @@ impl TileSize {
         self.height() / 2
     }
 
-    /// Aspect ratio (width / height), always 2.0 for 2:1 isometric projection
+    /// Aspect ratio (width / height), always 2.0 for 2:1 Valkryn projection
     pub fn aspect_ratio(&self) -> f32 {
         self.width() as f32 / self.height() as f32
     }
 }
 
-/// Isometric tile with logical grid coordinates and projected screen coordinates.
-/// Baldosa isométrica con coordenadas lógicas de cuadrícula y coordenadas de pantalla.
+/// Valkryn tile with logical grid coordinates and projected screen coordinates.
+/// Baldosa de Valkryn con coordenadas lógicas de cuadrícula y coordenadas de pantalla.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-pub struct IsometricTile {
+pub struct ValkrynTile {
     pub grid_x: i32,
     pub grid_y: i32,
     pub screen_x: i32,
@@ -62,7 +62,7 @@ pub struct IsometricTile {
     pub tile_size: TileSize,
 }
 
-impl IsometricTile {
+impl ValkrynTile {
     /// Create a projector/tile anchored at `(0, 0)` for the given `TileSize`.
     pub fn new(tile_size: TileSize) -> Self {
         Self {
@@ -74,7 +74,7 @@ impl IsometricTile {
         }
     }
 
-    /// Create an `IsometricTile` positioned at `grid` using `tile_size`.
+    /// Create a `ValkrynTile` positioned at `grid` using `tile_size`.
     pub fn at(grid: Position2D, tile_size: TileSize) -> Self {
         let base = Self::new(tile_size);
         let screen = base.grid_to_screen(grid);
@@ -87,7 +87,7 @@ impl IsometricTile {
         }
     }
 
-    /// Convert grid position to 2:1 isometric screen position.
+    /// Convert grid position to 2:1 Valkryn screen position.
     /// Formula:
     /// - `screen_x = (grid_x - grid_y) * (tile_width / 2)`
     /// - `screen_y = (grid_x + grid_y) * (tile_height / 2)`
@@ -108,7 +108,7 @@ impl IsometricTile {
         ScreenPosition::new(base.x, base.y - z_offset)
     }
 
-    /// Convert 2:1 isometric screen position back to logical grid coordinates.
+    /// Convert 2:1 Valkryn screen position back to logical grid coordinates.
     pub fn screen_to_grid(&self, screen: ScreenPosition) -> Position2D {
         let half_w = self.tile_size.half_width() as f32;
         let half_h = self.tile_size.half_height() as f32;
@@ -122,12 +122,12 @@ impl IsometricTile {
 
 /// Convenience helper: convert grid coordinates to screen coordinates.
 pub fn grid_to_screen(grid: Position2D, tile_size: TileSize) -> ScreenPosition {
-    IsometricTile::new(tile_size).grid_to_screen(grid)
+    ValkrynTile::new(tile_size).grid_to_screen(grid)
 }
 
 /// Convenience helper: convert screen coordinates to grid coordinates.
 pub fn screen_to_grid(screen: ScreenPosition, tile_size: TileSize) -> Position2D {
-    IsometricTile::new(tile_size).screen_to_grid(screen)
+    ValkrynTile::new(tile_size).screen_to_grid(screen)
 }
 
 #[cfg(test)]
@@ -151,7 +151,7 @@ mod tests {
 
     #[test]
     fn test_known_projections() {
-        let tile = IsometricTile::new(TileSize::Tile64x32);
+        let tile = ValkrynTile::new(TileSize::Tile64x32);
         assert_eq!(
             tile.grid_to_screen(Position2D::new(0, 0)),
             ScreenPosition::new(0, 0)
@@ -172,7 +172,7 @@ mod tests {
 
     #[test]
     fn test_3d_elevation_projection() {
-        let tile = IsometricTile::new(TileSize::Tile64x32);
+        let tile = ValkrynTile::new(TileSize::Tile64x32);
         let flat = tile.grid_3d_to_screen(Position3D::new(4, 4, 0.0), 16.0);
         let elevated = tile.grid_3d_to_screen(Position3D::new(4, 4, 2.0), 16.0);
         assert_eq!(flat.x, elevated.x);
@@ -187,16 +187,16 @@ mod tests {
         ]
     }
 
-    // Property 1: Isometric Coordinate Conversion
+    // Property 1: Valkryn Coordinate Conversion
     // Validates: Requirements 1.1, 1.4
     proptest! {
         #[test]
-        fn proptest_isometric_roundtrip(
+        fn proptest_valkryn_roundtrip(
             grid_x in 0i32..1024,
             grid_y in 0i32..1024,
             tile_size in tile_size_strategy(),
         ) {
-            let tile = IsometricTile::new(tile_size);
+            let tile = ValkrynTile::new(tile_size);
             let origin = Position2D::new(grid_x, grid_y);
             let screen = tile.grid_to_screen(origin);
             let roundtrip = tile.screen_to_grid(screen);
@@ -204,7 +204,7 @@ mod tests {
         }
 
         #[test]
-        fn proptest_isometric_roundtrip_signed(
+        fn proptest_valkryn_roundtrip_signed(
             grid_x in -512i32..512,
             grid_y in -512i32..512,
             tile_size in tile_size_strategy(),

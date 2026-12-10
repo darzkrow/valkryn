@@ -10,7 +10,7 @@
 |---|---|---|
 | `shared/` | `valkryn-shared` | IDs centrales, coordenadas, protocolo de red/framing y sistemas de personaje, ítems, inventario, combate, misiones, NPCs, chat, clanes y mundo |
 | `server/` | `valkryn-server` | Servidor autoritativo Tokio TCP/WebSocket, pool PostgreSQL con SQLx, repositorios, autenticación bcrypt + 2FA TOTP, seguridad TLS 1.3 y anti-cheat |
-| `client/` | `valkryn-client` | Cliente ECS con Bevy 0.13, renderizador isométrico 2:1, cliente de red con predicción/interpolación, audio espacial (`rodio`), HUD e interfaz localizada |
+| `client/` | `valkryn-client` | Cliente ECS con Bevy 0.13, renderizador 2:1 de Valkryn, cliente de red con predicción/interpolación, audio espacial (`rodio`), HUD e interfaz localizada |
 
 ## Arquitectura de Alto Nivel
 
@@ -18,7 +18,7 @@
 graph TB
     subgraph "Capa Cliente (valkryn-client)"
         UI[Sistema UI y HUD]
-        RENDER[Renderizador Isométrico]
+        RENDER[Renderizador de Valkryn]
         AUDIO[Motor de Audio - rodio]
         INPUT[Entrada y Atajos]
         NETC[NetworkClient + Predicción]
@@ -82,7 +82,7 @@ graph TB
 - `bin/run_migrations.rs`: Herramienta CLI de migraciones con checksums SHA-256.
 
 ### `valkryn-client` (`client/src/`)
-- `isometric/`: Proyección 2:1 (`coords.rs`), ordenamiento Z (`z_order.rs`), viewport culling 80×60 e `IsometricRenderPlugin` (`pipeline.rs`), capas parallax (`parallax.rs`).
+- `valkryn/`: Proyección 2:1 (`coords.rs`), ordenamiento Z (`z_order.rs`), viewport culling 80×60 y `ValkrynRenderPlugin` (`pipeline.rs`), capas parallax (`parallax.rs`).
 - `network/`: `NetworkClient` (TCP/WS + Keep-Alive 30s), `MovementPredictor`, `EntityInterpolator`.
 - `combat.rs`: `FloatingDamageNumber` y `DamageVisualizationPlugin` (1.5s + indicador `CRIT`).
 - `quest_ui.rs`: `QuestJournalState` activado con la tecla `J`.

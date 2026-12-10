@@ -1,4 +1,4 @@
-//! Isometric MMORPG - Server Library
+//! Valkryn - Server Library
 //! ==================================
 //! Core server modules exposed for binaries and integration tests.
 
