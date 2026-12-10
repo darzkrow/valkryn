@@ -1,0 +1,77 @@
+# =============================================================================
+# Valkryn MMORPG - Shared Core Crate
+# =============================================================================
+# Shared types and game systems used by both server and client.
+# Contains core game types, serialization, and common utilities.
+#
+# Languages / Idiomas: English / Español
+#
+# Depends on: workspace dependencies
+# =============================================================================
+
+[package]
+name = "valkryn-shared"
+version = "0.1.0"
+edition = "2021"
+description = "Shared core types and game systems for Valkryn MMORPG"
+authors = ["Development Team"]
+license = "MIT"
+repository = ""
+
+[dependencies]
+# Serialization framework for Rust data structures
+# Framework de serialización para estructuras de datos Rust
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+# Async runtime
+# Runtime asíncrono
+tokio = { workspace = true }
+
+# Efficient binary serialization for network packets
+# Serialización binaria eficiente para paquetes de red
+bincode = { workspace = true }
+
+# UUID generation and handling
+# Generación y manejo de UUIDs
+uuid = { workspace = true }
+
+# Date and time with serialization support
+# Fecha y hora con soporte de serialización
+chrono = { workspace = true }
+
+# Random number generation
+# Generación de números aleatorios
+rand = { workspace = true }
+
+# Error handling utilities
+# Utilidades de manejo de errores
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+
+# Async trait support
+# Soporte para traits asíncronos
+async-trait = { workspace = true }
+
+# URL parsing
+# Parsing de URLs
+url = { workspace = true }
+
+# Byte utilities
+# Utilidades de bytes
+bytes = { workspace = true }
+
+# Logging
+# Logging
+tracing = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+
+[features]
+default = []
+# Enable serialization tests
+# Habilitar tests de serialización
+serialization = []
+# Enable backtrace capture on panic
+backtrace = []

@@ -1,0 +1,106 @@
+# =============================================================================
+# Valkryn MMORPG - Server Crate
+# =============================================================================
+# Game server handling all game logic, networking, and database operations.
+# Supports up to 10,000 concurrent connections with async I/O.
+#
+# Languages / Idiomas: English / Español
+#
+# Depends on: shared crate
+# =============================================================================
+
+[package]
+name = "valkryn-server"
+version = "0.1.0"
+edition = "2021"
+description = "Game server for Valkryn MMORPG"
+authors = ["Development Team"]
+license = "MIT"
+
+[lib]
+name = "valkryn_server"
+path = "src/lib.rs"
+
+[[bin]]
+name = "valkryn-server"
+path = "src/main.rs"
+
+[[bin]]
+name = "run-migrations"
+path = "src/bin/run_migrations.rs"
+
+[dependencies]
+# Local shared crate
+valkryn-shared = { path = "../shared" }
+
+# Async runtime with full features
+tokio = { workspace = true }
+
+# WebSocket support for browser clients
+tokio-tungstenite = "0.24"
+futures-util = "0.3"
+
+# Database access with async support (PostgreSQL via SQLx)
+sqlx = { version = "0.8", features = [
+    "runtime-tokio",
+    "tls-rustls",
+    "postgres",
+    "uuid",
+    "chrono",
+    "json",
+    "migrate",
+] }
+
+# Password hashing
+bcrypt = "0.15"
+
+# TOTP for two-factor authentication
+totp-rs = { version = "5", features = ["gen_secret", "otpauth"] }
+
+# Serialization
+serde = { workspace = true }
+serde_json = { workspace = true }
+bincode = { workspace = true }
+
+# Logging
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+tracing-appender = { workspace = true }
+
+# Error handling
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+
+# UUID and time
+uuid = { workspace = true }
+chrono = { workspace = true }
+
+# URL handling
+url = { workspace = true }
+
+# Byte handling
+bytes = { workspace = true }
+
+# Thread-safe primitives
+parking_lot = { workspace = true }
+
+# Network utilities
+local-ip-address = "0.6"
+
+# TLS/SSL support
+rustls = "0.23"
+rustls-pemfile = "2.1"
+tokio-rustls = "0.26"
+
+# Regex for input validation
+regex = "1.10"
+
+# CLI argument parsing (for run-migrations)
+clap = { version = "4", features = ["derive", "env"] }
+
+# SHA-256 checksums (for migration tracking)
+sha2 = "0.10"
+
+[dev-dependencies]
+serial_test = "3"
+proptest = { workspace = true }

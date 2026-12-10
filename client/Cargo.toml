@@ -1,0 +1,84 @@
+# =============================================================================
+# Valkryn MMORPG - Client Crate
+# =============================================================================
+# Game client using Bevy 0.13 for rendering and game loop.
+# Implements isometric rendering, audio, and UI systems.
+#
+# Languages / Idiomas: English / Español
+#
+# Depends on: shared crate
+# =============================================================================
+
+[package]
+name = "valkryn-client"
+version = "0.1.0"
+edition = "2021"
+description = "Game client for Valkryn MMORPG"
+authors = ["Development Team"]
+license = "MIT"
+
+[lib]
+name = "valkryn_client"
+path = "src/lib.rs"
+
+[[bin]]
+name = "valkryn-client"
+path = "src/main.rs"
+
+[dependencies]
+# Local shared crate
+valkryn-shared = { path = "../shared" }
+
+# Bevy game engine 0.13 - data-driven ECS architecture
+bevy = "0.13"
+
+# Async runtime for network operations
+tokio = { workspace = true }
+
+# WebSocket client for server communication
+tokio-tungstenite = "0.24"
+futures-util = "0.3"
+
+# Serialization
+serde = { workspace = true }
+serde_json = { workspace = true }
+bincode = { workspace = true }
+
+# Logging
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+# Error handling
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+
+# UUID and time
+uuid = { workspace = true }
+chrono = { workspace = true }
+
+# Audio playback with spatial support
+rodio = "0.19"
+
+# Image loading for textures
+image = "0.25"
+
+# File system access for assets
+walkdir = "2.5"
+
+# URL handling
+url = { workspace = true }
+
+# Thread-safe primitives
+parking_lot = { workspace = true }
+
+# Hashing for checksums
+xxhash-rust = { version = "0.8", features = ["xxh3"] }
+
+[features]
+default = []
+profiling = []
+debug = []
+
+[dev-dependencies]
+proptest = { workspace = true }
+valkryn-server = { path = "../server" }
